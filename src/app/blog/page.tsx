@@ -1,6 +1,5 @@
 import { Metadata } from "next";
 import { getAllPosts, getAllCategories } from "@/lib/mdx";
-import BlogCard from "@/components/blog/BlogCard";
 import BlogListClient from "./BlogListClient";
 
 export const metadata: Metadata = {

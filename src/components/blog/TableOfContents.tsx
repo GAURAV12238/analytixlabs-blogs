@@ -38,7 +38,7 @@ export default function TableOfContents({ items }: TableOfContentsProps) {
   return (
     <nav
       id="table-of-contents"
-      className="sticky top-28 max-h-[calc(100vh-140px)] overflow-y-auto"
+      className="w-full"
       aria-label="Table of contents"
     >
       <h3 className="text-sm font-bold uppercase tracking-wider text-[var(--foreground)] mb-4">

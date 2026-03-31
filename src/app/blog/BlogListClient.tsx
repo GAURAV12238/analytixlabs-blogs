@@ -61,11 +61,10 @@ export default function BlogListClient({ posts, categories }: BlogListClientProp
         <div className="flex flex-wrap justify-center gap-2">
           <button
             onClick={() => setActiveCategory("All")}
-            className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
-              activeCategory === "All"
+            className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${activeCategory === "All"
                 ? "bg-[var(--primary)] text-white shadow-md"
                 : "bg-[var(--muted)] text-[var(--muted-foreground)] hover:bg-[var(--border)]"
-            }`}
+              }`}
           >
             All ({posts.length})
           </button>
@@ -75,11 +74,10 @@ export default function BlogListClient({ posts, categories }: BlogListClientProp
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
-                  activeCategory === cat
+                className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${activeCategory === cat
                     ? "bg-[var(--primary)] text-white shadow-md"
                     : "bg-[var(--muted)] text-[var(--muted-foreground)] hover:bg-[var(--border)]"
-                }`}
+                  }`}
               >
                 {cat} ({count})
               </button>

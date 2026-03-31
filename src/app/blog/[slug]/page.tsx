@@ -197,7 +197,7 @@ export default async function BlogPostPage({
           </div>
 
           {/* Sidebar */}
-          <aside className="hidden lg:block w-72 flex-shrink-0 space-y-6">
+          <aside className="hidden lg:block w-72 flex-shrink-0 sticky top-20 self-start z-10 space-y-8 max-h-[calc(100vh-5rem)] overflow-y-auto pb-4">
             <TableOfContents items={toc} />
             <CTASidebar />
             <NewsletterForm />
