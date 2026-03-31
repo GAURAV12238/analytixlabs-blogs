@@ -1,0 +1,139 @@
+---
+title: "Python for Data Science: Complete Beginner's Guide (2026)"
+description: "Start your Python journey for data science with this comprehensive guide covering setup, core concepts, key libraries, and hands-on projects for beginners."
+date: "2026-03-15"
+author: "Ankit Sharma"
+category: "Tutorial"
+tags: ["python", "data science", "beginner", "programming", "tutorial"]
+image: "/images/blog/python-ds-2026.webp"
+featured: false
+---
+
+## Why Python for Data Science?
+
+Python dominates data science for several compelling reasons:
+
+- **Readable syntax** — closest to pseudocode among popular languages
+- **Rich ecosystem** — NumPy, Pandas, Scikit-learn, TensorFlow, PyTorch
+- **Community** — massive open-source community and Stack Overflow support
+- **Versatility** — from data analysis to web APIs to ML deployment
+
+## Setting Up Your Environment
+
+```python
+# Install Miniconda (recommended)
+# Then create a data science environment:
+# conda create -n ds python=3.11
+# conda activate ds
+# pip install numpy pandas matplotlib seaborn scikit-learn jupyter
+
+# Verify installation
+import numpy as np
+import pandas as pd
+
+print(f"NumPy: {np.__version__}")
+print(f"Pandas: {pd.__version__}")
+print("Ready to go! 🚀")
+```
+
+## Core Python Concepts
+
+### Variables and Data Types
+
+```python
+# Numbers
+age = 25
+salary = 85000.50
+is_data_scientist = True
+
+# Strings
+name = "Data Science"
+greeting = f"Welcome to {name}!"
+
+# Collections
+skills = ["Python", "SQL", "ML", "Stats"]      # List
+unique_skills = {"Python", "SQL", "ML"}          # Set
+person = {"name": "Alice", "role": "DS"}         # Dict
+coordinates = (12.5, 45.3)                       # Tuple
+```
+
+### List Comprehensions (Most Pythonic)
+
+```python
+# Traditional loop
+squares = []
+for x in range(10):
+    squares.append(x**2)
+
+# Pythonic way — list comprehension
+squares = [x**2 for x in range(10)]
+
+# Filtering
+even_squares = [x**2 for x in range(10) if x % 2 == 0]
+
+# Nested comprehension
+matrix = [[i*j for j in range(5)] for i in range(5)]
+```
+
+<Callout type="tip" title="Best Practice">
+Prefer list comprehensions over loops for simple transformations. They're faster and more readable. But don't over-complicate them — if it's hard to read, use a regular loop.
+</Callout>
+
+## Essential Libraries
+
+### NumPy — Numerical Computing
+
+```python
+import numpy as np
+
+# Create arrays
+arr = np.array([1, 2, 3, 4, 5])
+matrix = np.random.randn(3, 4)  # 3x4 random matrix
+
+# Vectorized operations (100x faster than loops!)
+result = arr * 2 + 10  # Applied element-wise
+
+# Statistical operations
+print(f"Mean: {matrix.mean():.4f}")
+print(f"Std:  {matrix.std():.4f}")
+print(f"Max:  {matrix.max():.4f}")
+```
+
+### Pandas — Data Manipulation
+
+```python
+import pandas as pd
+
+# Create DataFrame
+df = pd.DataFrame({
+    "name": ["Alice", "Bob", "Charlie", "Diana"],
+    "age": [28, 35, 42, 31],
+    "salary": [90000, 120000, 95000, 110000],
+    "department": ["DS", "ML", "DS", "ML"]
+})
+
+# Filtering
+senior_ds = df[(df["age"] > 30) & (df["department"] == "DS")]
+
+# GroupBy aggregation
+dept_stats = df.groupby("department").agg(
+    avg_salary=("salary", "mean"),
+    avg_age=("age", "mean"),
+    headcount=("name", "count")
+)
+```
+
+## Next Steps
+
+Ready to put your Python skills to use? Here's what to learn next:
+
+1. **Data cleaning** with real-world messy datasets
+2. **Visualization** with Matplotlib and Seaborn
+3. **Machine Learning** basics with Scikit-learn
+4. **SQL** for database querying
+
+<FAQBox>
+  <FAQItem question="Should I learn Python 2 or Python 3?">Python 3 only. Python 2 reached end-of-life in January 2020. All modern libraries only support Python 3.</FAQItem>
+  <FAQItem question="How long does it take to learn Python for data science?">Basic proficiency takes 4-8 weeks of consistent practice. Comfortable fluency for data science tasks typically takes 3-4 months.</FAQItem>
+  <FAQItem question="Do I need to learn object-oriented programming?">A basic understanding of classes and objects is helpful, especially when working with ML frameworks. But you don't need to be an OOP expert — most data science work is procedural or functional.</FAQItem>
+</FAQBox>

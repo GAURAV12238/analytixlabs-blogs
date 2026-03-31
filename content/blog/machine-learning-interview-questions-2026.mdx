@@ -1,0 +1,78 @@
+---
+title: "Top 15 Machine Learning Interview Questions & Answers (2026)"
+description: "Ace your next machine learning interview with these most-asked questions covering algorithms, statistics, deep learning, and system design — with detailed answers."
+date: "2026-03-25"
+author: "Priya Patel"
+category: "Interview Prep"
+tags: ["machine learning", "interview", "career", "algorithms"]
+image: "/images/blog/ml-interview-2026.webp"
+featured: false
+---
+
+## Why Prepare for ML Interviews Differently in 2026?
+
+Machine learning interviews in 2026 have shifted significantly. Companies now focus more on **system design**, **business impact**, and **practical deployment** rather than pure algorithm memorization.
+
+## Top 15 Questions
+
+### 1. What is the bias-variance tradeoff?
+
+The bias-variance tradeoff is a fundamental concept in ML that describes the balance between two types of errors:
+
+- **Bias**: Error from overly simplistic models (underfitting)
+- **Variance**: Error from overly complex models (overfitting)
+
+```python
+# Demonstrating bias-variance with polynomial regression
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error
+
+# High bias (underfitting) - degree 1
+poly_1 = PolynomialFeatures(degree=1)
+X_poly_1 = poly_1.fit_transform(X_train)
+model_1 = LinearRegression().fit(X_poly_1, y_train)
+
+# Balanced - degree 3
+poly_3 = PolynomialFeatures(degree=3)
+X_poly_3 = poly_3.fit_transform(X_train)
+model_3 = LinearRegression().fit(X_poly_3, y_train)
+
+# High variance (overfitting) - degree 15
+poly_15 = PolynomialFeatures(degree=15)
+X_poly_15 = poly_15.fit_transform(X_train)
+model_15 = LinearRegression().fit(X_poly_15, y_train)
+```
+
+### 2. Explain the difference between L1 and L2 regularization
+
+**L1 (Lasso)** adds the absolute value of coefficients as penalty — useful for feature selection since it drives some weights to exactly zero.
+
+**L2 (Ridge)** adds squared coefficients — useful when you want to keep all features but reduce their magnitude.
+
+### 3. What is cross-validation and why is it important?
+
+Cross-validation provides a more robust estimate of model performance than a single train-test split.
+
+### 4. How would you handle class imbalance?
+
+Strategies include:
+- Oversampling minority class (SMOTE)
+- Undersampling majority class
+- Class weights in the loss function
+- Ensemble methods (balanced random forest)
+- Using appropriate metrics (F1, AUC-ROC instead of accuracy)
+
+### 5. Explain the concept of feature engineering
+
+Feature engineering is the process of creating new features from raw data to improve model performance. It's often the difference between a mediocre model and a production-ready one.
+
+<Callout type="tip" title="Interview Pro Tip">
+Always follow the STAR method when answering behavioral questions. For technical questions, think out loud — interviewers want to see your problem-solving process.
+</Callout>
+
+<FAQBox>
+  <FAQItem question="How many rounds are typical in ML interviews?">Most companies have 4-6 rounds: recruiter screen, coding assessment, ML theory, system design, and behavioral. Some add a take-home project.</FAQItem>
+  <FAQItem question="Should I focus more on theory or coding?">Both are equally important. You need to explain concepts clearly AND implement solutions efficiently. Practice LeetCode for coding and review ML papers for theory.</FAQItem>
+  <FAQItem question="What's the best way to prepare for ML system design?">Study real-world ML systems (recommendation engines, fraud detection, search ranking). Practice breaking down business problems into ML components: data pipeline, feature store, model training, serving, and monitoring.</FAQItem>
+</FAQBox>
